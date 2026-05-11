@@ -7,3 +7,8 @@
 <Files "*.sqlite">
   Require all denied
 </Files>
+
+php_flag display_startup_errors on
+php_flag display_errors on
+php_flag html_errors on
+php_flag log_errors on

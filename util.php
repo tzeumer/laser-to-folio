@@ -502,7 +502,7 @@ function importResource($type, $path, $okapiToken){
     $data['periods'] = array(array("startDate" => $startDate, "endDate" => $endDate));
 
     // Link linceses
-    if(isset($resource['licenses'])){
+    if(isset($resource['licenses']) && $resource['licenses'][0] !== 'FORBIDDEN'){
       // Only the first licence gets linked as current license, remainder will get notes
       $connectedCurrent = false;
       foreach($resource['licenses'] as $linkedLicense){
@@ -572,6 +572,7 @@ function importResource($type, $path, $okapiToken){
     // Add predecessors as Note
     if(isset($resource['predecessors'])){
       foreach($resource['predecessors'] as $pre){
+if ($pre =='FORBIDDEN') continue;
         $preStartDate = new DateTimeImmutable($pre['startDate']);
         $additionalNotes[] = array("title" => "Vorgänger", "content" => $pre['reference'] . " " . $preStartDate->format('Y'));
       }
@@ -579,6 +580,7 @@ function importResource($type, $path, $okapiToken){
     // Add successors as Note
     if(isset($resource['successors'])){
       foreach($resource['successors'] as $su){
+if ($su =='FORBIDDEN') continue;
         $suStartDate = new DateTimeImmutable($su['startDate']);
         $additionalNotes[] = array("title" => "Nachfolger", "content" => $su['reference'] . " " . $suStartDate->format('Y'));
       }
@@ -587,6 +589,7 @@ function importResource($type, $path, $okapiToken){
     // Add linked licences as Note
     if(isset($resource['linkedLicenses'])){
       foreach($resource['linkedLicenses'] as $linked){
+if ($linked['license'] =='FORBIDDEN') continue;
         $linkedStartDate = new DateTimeImmutable($linked['license']['startDate']);
         $additionalNotes[] = array("title" => "Verknüpft mit", "content" => $linked['license']['reference'] . " " . $linkedStartDate->format('Y'));
       }
